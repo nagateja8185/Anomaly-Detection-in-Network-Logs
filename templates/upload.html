@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Log Analyzer - Upload</title>
+    <link rel="stylesheet" href="/static/css/upload.css">
+</head>
+<body>
+    <div class="upload-container">
+        <div class="logo">
+            <div class="logo-icon">🔍</div>
+            <h1>Network Log Analyzer</h1>
+            <p class="subtitle">Detect anomalies in your network traffic with AI-powered analysis</p>
+        </div>
+        
+        <form id="uploadForm" enctype="multipart/form-data" method="post" action="/upload">
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-icon">📁</div>
+                <div class="upload-text">Drag & drop your CSV file here</div>
+                <div class="upload-hint">or click to browse (CSV files only)</div>
+                <input type="file" name="file" id="fileInput" accept=".csv" required>
+            </div>
+            
+            <div class="file-info" id="fileInfo">
+                <div class="file-name" id="fileName"></div>
+                <div class="file-size" id="fileSize"></div>
+            </div>
+            
+            <button type="submit" class="btn-upload" id="uploadBtn" disabled>
+                🚀 Upload & Analyze
+            </button>
+        </form>
+        
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <div class="loading-text">Analyzing network logs...</div>
+        </div>
+        
+        <div class="features">
+            <div class="features-title">Features</div>
+            <div class="feature-list">
+                <div class="feature-item">
+                    <span class="feature-icon">⚡</span>
+                    <span>Real-time Analysis</span>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">📊</span>
+                    <span>Interactive Charts</span>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">🔔</span>
+                    <span>Anomaly Detection</span>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">💾</span>
+                    <span>Export Results</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="/static/js/upload.js"></script>
+</body>
+</html>

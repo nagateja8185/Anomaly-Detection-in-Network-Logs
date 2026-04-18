@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Anomaly Detection Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="/static/css/dashboard.css">
+</head>
+<body data-theme="light">
+    <div class="header">
+        <div class="header-content">
+            <h1>🔍 Network Anomaly Detection</h1>
+            <div class="header-actions">
+                <button class="btn btn-secondary" onclick="toggleTheme()">
+                    <span id="themeIcon">🌙</span>
+                    <span id="themeText">Dark Mode</span>
+                </button>
+                <a href="/" class="btn btn-primary">📤 Upload New File</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="container">
+        <!-- Statistics Cards -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div>
+                        <div class="stat-label">Total Logs</div>
+                        <div class="stat-value">{{TOTAL_LOGS}}</div>
+                    </div>
+                    <div class="stat-icon blue">📊</div>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div>
+                        <div class="stat-label">Anomalies Detected</div>
+                        <div class="stat-value" style="color: var(--danger)">{{ANOMALY_COUNT}}</div>
+                    </div>
+                    <div class="stat-icon red">⚠️</div>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div>
+                        <div class="stat-label">Failed Connections</div>
+                        <div class="stat-value">{{FAILED_COUNT}}</div>
+                    </div>
+                    <div class="stat-icon red">❌</div>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div>
+                        <div class="stat-label">Success Rate</div>
+                        <div class="stat-value" style="color: var(--success)">{{SUCCESS_RATE}}</div>
+                    </div>
+                    <div class="stat-icon green">✅</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Charts Section -->
+        <div class="charts-grid">
+            <div class="chart-card">
+                <div class="chart-title">📈 Connection Status Distribution</div>
+                <div class="chart-container">
+                    <canvas id="statusChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="chart-card">
+                <div class="chart-title">🌐 Protocol Distribution</div>
+                <div class="chart-container">
+                    <canvas id="protocolChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="chart-card">
+                <div class="chart-title">📊 Bytes Sent vs Received</div>
+                <div class="chart-container">
+                    <canvas id="bytesChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="chart-card">
+                <div class="chart-title">⏰ Hourly Traffic Pattern</div>
+                <div class="chart-container">
+                    <canvas id="hourlyChart"></canvas>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Top Source IPs -->
+        <div class="chart-card" style="margin-bottom: 30px;">
+            <div class="chart-title">🎯 Top 10 Source IPs by Activity</div>
+            <div class="chart-container">
+                <canvas id="topSourcesChart"></canvas>
+            </div>
+        </div>
+        
+        <!-- Anomalies Table -->
+        <div class="table-section">
+            <div class="table-header">
+                <h2 style="font-size: 20px; font-weight: 600;">🔔 Detected Anomalies ({{ANOMALY_COUNT}} records)</h2>
+                <div class="search-box">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="searchInput" placeholder="Search anomalies...">
+                </div>
+            </div>
+            
+            <div class="table-wrapper">
+                <table id="anomaliesTable">
+                    <thead>
+                        <tr>
+                            <th onclick="sortTable(0)">S.No</th>
+                            <th onclick="sortTable(1)">Timestamp ↕</th>
+                            <th onclick="sortTable(2)">Source IP ↕</th>
+                            <th onclick="sortTable(3)">Destination IP ↕</th>
+                            <th onclick="sortTable(4)">Protocol ↕</th>
+                            <th onclick="sortTable(5)">Bytes Sent ↕</th>
+                            <th onclick="sortTable(6)">Bytes Received ↕</th>
+                            <th onclick="sortTable(7)">Status ↕</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {{ANOMALY_ROWS}}
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="pagination" id="pagination">
+                <button class="page-btn" id="prevBtn" onclick="changePage(-1)">← Previous</button>
+                <span class="page-info" id="pageInfo">Page 1 of 1</span>
+                <button class="page-btn" id="nextBtn" onclick="changePage(1)">Next →</button>
+            </div>
+        </div>
+        
+        <!-- Action Buttons -->
+        <div class="actions-bar">
+            <a href="{{DOWNLOAD_URL}}" download class="btn-download">
+                ⬇️ Download Anomalies CSV
+            </a>
+            <a href="/" class="btn-reupload">
+                🔄 Analyze Another File
+            </a>
+        </div>
+    </div>
+    
+    <script>
+        // Chart data will be injected here by the server
+        // eslint-disable-next-line
+        window.statusData = {{STATUS_DATA}};
+        // eslint-disable-next-line
+        window.protocolData = {{PROTOCOL_DATA}};
+        // eslint-disable-next-line
+        window.bytesData = {{BYTES_DATA}};
+        // eslint-disable-next-line
+        window.hourlyData = {{HOURLY_DATA}};
+        // eslint-disable-next-line
+        window.sourcesData = {{SOURCES_DATA}};
+    </script>
+    <script src="/static/js/dashboard.js"></script>
+</body>
+</html>
